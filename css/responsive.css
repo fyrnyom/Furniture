@@ -1,0 +1,258 @@
+/* =========================================================
+   Responsive Breakpoints — Desktop, Tablet & Mobile
+   ========================================================= */
+
+/* Large Tablet / Small Laptop (≤ 1100px) */
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 20px;
+  }
+
+  .category-card {
+    flex: 0 0 calc((100% - 48px) / 3);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .inspiration-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .story-card--featured {
+    grid-column: 1 / -1;
+  }
+
+  .feature-banner {
+    gap: 32px;
+    padding: 32px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+/* Tablet Portrait (≤ 900px) */
+@media (max-width: 900px) {
+  .nav-pill {
+    padding: 0 14px 0 24px;
+    height: 58px;
+  }
+
+  .nav-links,
+  .btn-nav {
+    display: none;
+  }
+
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .mobile-drawer {
+    display: block;
+  }
+
+  .hero {
+    min-height: 640px;
+    align-items: flex-end;
+  }
+
+  .hero-img {
+    height: 62%;
+    top: 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    object-position: center center;
+  }
+
+  .hero-gradient-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(239, 235, 228, 0.08) 0%,
+      rgba(239, 235, 228, 0.25) 28%,
+      rgba(239, 235, 228, 0.94) 50%,
+      #EFEBE4 62%,
+      #EFEBE4 100%
+    );
+  }
+
+  .hero-container {
+    padding-top: 300px;
+    padding-bottom: 52px;
+  }
+
+  .hero-content {
+    max-width: 560px;
+  }
+
+  .feature-banner {
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+
+  .feature-banner-body {
+    padding-right: 0;
+  }
+
+  .section-header-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .inspiration-header-row,
+  .section-subrow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .category-card {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+
+  .category-track {
+    gap: 20px;
+  }
+
+  .product-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-modal-media {
+    min-height: 280px;
+    max-height: 360px;
+  }
+
+  .showroom-modal-details {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+/* Mobile (≤ 600px) */
+@media (max-width: 600px) {
+  .site-header {
+    top: 14px;
+    padding-inline: 16px;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  .nav-pill {
+    width: 100%;
+    height: 54px;
+    padding: 0 10px 0 20px;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    font-size: 20px;
+  }
+
+  .hero {
+    min-height: 590px;
+  }
+
+  .hero-img {
+    height: 54%;
+  }
+
+  .hero-gradient-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(239, 235, 228, 0.08) 0%,
+      rgba(239, 235, 228, 0.25) 26%,
+      rgba(239, 235, 228, 0.96) 47%,
+      #EFEBE4 58%,
+      #EFEBE4 100%
+    );
+  }
+
+  .hero-container {
+    padding-top: 265px;
+    padding-bottom: 44px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+  }
+
+  .hero-description {
+    font-size: 14.5px;
+    margin-bottom: 26px;
+  }
+
+  .section-header-row {
+    align-items: flex-end;
+  }
+
+  .circle-arrow-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .category-card {
+    flex: 0 0 86%;
+  }
+
+  .category-track {
+    gap: 16px;
+  }
+
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .inspiration-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .story-card--featured .story-card-media,
+  .story-card-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .feature-banner {
+    padding: 22px;
+    border-radius: 10px;
+  }
+
+  .banner-title {
+    font-size: 30px;
+  }
+
+  .finder-steps-list,
+  .showroom-info-grid,
+  .finder-options,
+  .finder-results-grid,
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .showroom-modal-actions {
+    flex-direction: column;
+  }
+}

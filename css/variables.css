@@ -1,0 +1,55 @@
+/* =========================================================
+   Design Tokens — FORME. Contemporary Heritage Palette
+   ========================================================= */
+
+:root {
+  /* Surface Colors (sampled from Google Stitch reference) */
+  --color-bg: #F1EEE7;
+  --color-bg-soft: #EFEBE4;
+  --color-surface: #F6F3ED;
+  --color-surface-card: #F4F1EB;
+  --color-nav-bg: rgba(243, 240, 234, 0.92);
+  --color-border: #DDD7CD;
+  --color-border-subtle: rgba(44, 42, 39, 0.08);
+
+  /* Brand Accent Colors */
+  --color-plum: #552F3C;
+  --color-plum-dark: #42232E;
+  --color-slate: #263B48;
+  --color-slate-dark: #1E2F3A;
+  --color-footer: #30302D;
+
+  /* Text Colors */
+  --color-text: #2C2A27;
+  --color-text-secondary: #5C574F;
+  --color-text-muted: #706A60;
+  --color-text-on-dark: #F1EEE7;
+  --color-text-on-dark-muted: rgba(241, 238, 231, 0.78);
+  --color-eyebrow-plum: rgba(241, 238, 231, 0.68);
+  --color-eyebrow-slate: rgba(241, 238, 231, 0.68);
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1320px;
+  --container-pad: clamp(20px, 4.2vw, 60px);
+  --section-space: clamp(64px, 7vw, 108px);
+
+  /* Border Radii */
+  --radius-pill: 999px;
+  --radius-banner: 12px;
+  --radius-media: 4px;
+  --radius-card: 2px;
+
+  /* Shadows */
+  --shadow-nav: 0 8px 30px rgba(42, 34, 28, 0.07);
+  --shadow-card-hover: 0 14px 32px rgba(42, 34, 28, 0.08);
+  --shadow-modal: 0 28px 70px rgba(24, 20, 17, 0.28);
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.25s var(--ease-smooth);
+  --transition-med: 0.4s var(--ease-smooth);
+}

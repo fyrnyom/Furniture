@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FORME. Contemporary heritage furniture crafted in solid European timber, honed stone, and natural textiles.">
+  <title>FORME. — Contemporary Heritage Furniture</title>
+
+  <!-- Google Fonts: Playfair Display (Display Serif) & Jost (Geometric Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Separated Stylesheets -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- =========================
+       HEADER / FLOATING PILL NAV
+  ========================== -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo">FORME.</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link is-active">Home</a></li>
+        <li><a href="#collections" class="nav-link">Collections</a></li>
+        <li><a href="#find-your-style" class="nav-link">Find Your Style</a></li>
+        <li><a href="#inspiration" class="nav-link">Inspiration</a></li>
+        <li><a href="#visit-store" class="nav-link">Visit Store</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-plum btn-nav" data-open-modal="consultationModal">
+          Book Consultation
+        </button>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburgerBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <ul class="mobile-nav-links">
+          <li><a href="#home" class="mobile-nav-link">Home</a></li>
+          <li><a href="#categories" class="mobile-nav-link">Rooms</a></li>
+          <li><a href="#collections" class="mobile-nav-link">Collections</a></li>
+          <li><a href="#find-your-style" class="mobile-nav-link">Find Your Style</a></li>
+          <li><a href="#inspiration" class="mobile-nav-link">Inspiration</a></li>
+          <li><a href="#visit-store" class="mobile-nav-link">Visit Store</a></li>
+        </ul>
+        <button type="button" class="btn btn-plum btn-full" data-open-modal="consultationModal">
+          Book Consultation
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+    <section class="hero" id="home" aria-label="Contemporary Heritage Collection">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/images/hero-living-room.jpg"
+          alt="Sunlit European living room with curved cream bouclé sofa, plum wool throw, and travertine coffee table"
+          class="hero-img"
+        >
+        <div class="hero-gradient-overlay"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <p class="eyebrow">Contemporary Heritage Collection</p>
+          <h1 class="hero-title">Make Your Space<br>Feel Like Home.</h1>
+          <p class="hero-description">
+            Architectural silhouettes in solid European timber, honed stone, and natural textiles—curated to bring quiet permanence to every room.
+          </p>
+          <a href="#collections" class="btn btn-plum btn-hero">Explore Collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         EXPLORE BY CATEGORY (CAROUSEL)
+    ========================== -->
+    <section class="section categories-section" id="categories">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow">Curated Rooms</p>
+            <h2 class="section-title">Explore by Category</h2>
+          </div>
+
+          <div class="carousel-controls" aria-label="Category carousel controls">
+            <button type="button" class="circle-arrow-btn" id="catPrevBtn" aria-label="Previous categories">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M13 8H3M7 4L3 8L7 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="circle-arrow-btn" id="catNextBtn" aria-label="Next categories">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport" id="categoryViewport">
+          <div class="category-track" id="categoryTrack">
+            <!-- Rendered by js/main.js from js/data.js -->
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="categoryDots" aria-label="Carousel pagination"></div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FEATURED COLLECTION
+    ========================== -->
+    <section class="section featured-section" id="collections">
+      <div class="container">
+        <div class="section-header-stack">
+          <p class="eyebrow">Autumn / Winter Edit</p>
+          <h2 class="section-title">Featured Collection</h2>
+          <div class="section-subrow">
+            <p class="section-lead">
+              Signature silhouettes crafted in solid European timber, honed stone, and natural upholstery.
+            </p>
+            <button type="button" class="text-link-underline" id="viewAllBtn">
+              <span>View All Collection</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Rendered by js/main.js from js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FIND FURNITURE THAT FITS (PLUM BANNER)
+    ========================== -->
+    <section class="section banner-section" id="find-your-style">
+      <div class="container">
+        <div class="feature-banner feature-banner--plum">
+          <div class="feature-banner-media">
+            <img
+              src="assets/images/banner-finder.jpg"
+              alt="European parlor with arched dark wood windows and deep plum velvet armchair"
+            >
+          </div>
+
+          <div class="feature-banner-body">
+            <p class="eyebrow eyebrow--light">Guided Furniture Finder</p>
+            <h2 class="banner-title">Find Furniture That<br>Fits Your Space.</h2>
+            <p class="banner-description">
+              Discover tailored pieces curated around your room type, interior style, exact room dimensions, and target budget—so every proportion feels intentional from day one.
+            </p>
+
+            <div class="banner-divider"></div>
+
+            <ol class="finder-steps-list">
+              <li><span class="step-num">01</span> · Room Type</li>
+              <li><span class="step-num">02</span> · Interior Style</li>
+              <li><span class="step-num">03</span> · Room Dimensions</li>
+              <li><span class="step-num">04</span> · Target Budget</li>
+            </ol>
+
+            <button type="button" class="btn btn-cream" data-open-modal="finderModal">
+              <span>Find Your Style</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         INTERIOR INSPIRATION (ASYMMETRIC GRID)
+    ========================== -->
+    <section class="section inspiration-section" id="inspiration">
+      <div class="container">
+        <div class="section-header-row inspiration-header-row">
+          <div>
+            <p class="eyebrow">Editorial Journal</p>
+            <h2 class="section-title">Interior Inspiration</h2>
+          </div>
+
+          <p class="section-side-note">
+            Three residential studies exploring how natural light, tactile timber, and quiet silhouettes shape the way a home feels.
+          </p>
+        </div>
+
+        <div class="inspiration-grid" id="inspirationGrid">
+          <!-- Rendered by js/main.js from js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         VISIT OUR SHOWROOM (SLATE BANNER)
+    ========================== -->
+    <section class="section banner-section showroom-section" id="visit-store">
+      <div class="container">
+        <div class="feature-banner feature-banner--slate">
+          <div class="feature-banner-media">
+            <img
+              src="assets/images/banner-showroom.jpg"
+              alt="FORME flagship showroom gallery featuring arched plaster hallways, curved cream sofa, and travertine plinths"
+            >
+          </div>
+
+          <div class="feature-banner-body">
+            <p class="eyebrow eyebrow--light">Flagship Gallery &amp; Material Library</p>
+            <h2 class="banner-title">Visit Our Showroom.</h2>
+            <p class="banner-description">
+              Experience the weight of solid European timber, test upholstery comfort in person, and review stone and textile swatches with our interior specialists.
+            </p>
+
+            <div class="banner-divider"></div>
+
+            <div class="showroom-info-grid">
+              <div>
+                <p class="info-label">Showroom Address</p>
+                <p class="info-value">412 Mercer Street, SoHo, New York, NY 10013</p>
+              </div>
+              <div>
+                <p class="info-label">Opening Hours</p>
+                <p class="info-value">Tue — Sat: 10:00 AM — 6:00 PM · Sun: 11:00 AM — 5:00 PM</p>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-cream" data-open-modal="showroomModal">
+              Visit Our Store
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#home" class="footer-logo">FORME.</a>
+          <p class="footer-tagline">
+            Contemporary heritage furniture crafted for enduring warmth, architectural proportion, and daily living.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#find-your-style">Find Your Style</a></li>
+            <li><a href="#inspiration">Inspiration</a></li>
+            <li><a href="#visit-store">Visit Store</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Contact</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:concierge@forme-studio.example">concierge@forme-studio.example</a></li>
+            <li><a href="tel:+12125550148">+1 (212) 555-0148</a></li>
+            <li>412 Mercer Street, New York, NY 10013</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Social</h3>
+          <ul class="footer-links">
+            <li><a href="#inspiration">Instagram</a></li>
+            <li><a href="#inspiration">Pinterest</a></li>
+            <li><a href="#inspiration">Journal</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 FORME. Contemporary Heritage Furniture. All rights reserved.</p>
+        <p>Showroom Appointments &amp; Trade Inquiries</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       MODALS (INTERACTIVE POPUPS)
+  ========================== -->
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle" aria-hidden="true">
+    <div class="modal-panel modal-panel--wide">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <div class="product-modal-grid" id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Editorial Story Modal -->
+  <div class="modal-backdrop" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle" aria-hidden="true">
+    <div class="modal-panel modal-panel--wide">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <div class="story-modal-content" id="storyModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Guided Furniture Finder Modal -->
+  <div class="modal-backdrop" id="finderModal" role="dialog" aria-modal="true" aria-labelledby="finderModalTitle" aria-hidden="true">
+    <div class="modal-panel modal-panel--medium">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <p class="eyebrow">Guided Furniture Finder</p>
+      <h2 class="modal-title" id="finderModalTitle">Find Your Style</h2>
+      <div class="finder-progress" aria-hidden="true">
+        <div class="finder-progress-bar" id="finderProgressBar"></div>
+      </div>
+      <div id="finderWizardBody"></div>
+    </div>
+  </div>
+
+  <!-- Book Consultation Modal -->
+  <div class="modal-backdrop" id="consultationModal" role="dialog" aria-modal="true" aria-labelledby="consultModalTitle" aria-hidden="true">
+    <div class="modal-panel modal-panel--narrow">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <p class="eyebrow">Private Design Advisory</p>
+      <h2 class="modal-title" id="consultModalTitle">Book a Consultation</h2>
+      <p class="modal-lead">Schedule a complimentary 45-minute session in our SoHo gallery or virtually with an interior specialist.</p>
+
+      <form class="forme-form" id="consultationForm">
+        <div class="form-group">
+          <label for="consultName">Full Name</label>
+          <input type="text" id="consultName" name="name" placeholder="Clara Bennett" required>
+        </div>
+        <div class="form-group">
+          <label for="consultEmail">Email Address</label>
+          <input type="email" id="consultEmail" name="email" placeholder="clara@example.com" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="consultRoom">Primary Room</label>
+            <select id="consultRoom" name="room">
+              <option value="Living Room">Living Room</option>
+              <option value="Dining Room">Dining Room</option>
+              <option value="Bedroom">Bedroom</option>
+              <option value="Workspace">Workspace</option>
+              <option value="Full Residence">Full Residence</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="consultDate">Preferred Date</label>
+            <input type="date" id="consultDate" name="date" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="consultNotes">Project Notes</label>
+          <textarea id="consultNotes" name="notes" rows="3" placeholder="Tell us about your space, pieces of interest, or dimensions..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-plum btn-full">Request Appointment</button>
+      </form>
+      <div class="form-success" id="consultSuccess" hidden></div>
+    </div>
+  </div>
+
+  <!-- Showroom Modal -->
+  <div class="modal-backdrop" id="showroomModal" role="dialog" aria-modal="true" aria-labelledby="showroomModalTitle" aria-hidden="true">
+    <div class="modal-panel modal-panel--medium">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <div class="showroom-modal-header">
+        <p class="eyebrow">Flagship Gallery &amp; Material Library</p>
+        <h2 class="modal-title" id="showroomModalTitle">SoHo Showroom</h2>
+      </div>
+      <div class="showroom-modal-body">
+        <img src="assets/images/banner-showroom.jpg" alt="FORME SoHo Showroom" class="showroom-modal-img">
+        <div class="showroom-modal-details">
+          <div>
+            <p class="info-label-dark">Address</p>
+            <p>412 Mercer Street, SoHo<br>New York, NY 10013</p>
+          </div>
+          <div>
+            <p class="info-label-dark">Hours</p>
+            <p>Tuesday — Saturday: 10:00 AM — 6:00 PM<br>Sunday: 11:00 AM — 5:00 PM<br>Monday: By Private Appointment</p>
+          </div>
+          <div>
+            <p class="info-label-dark">Direct Concierge</p>
+            <p>+1 (212) 555-0148<br>concierge@forme-studio.example</p>
+          </div>
+        </div>
+        <div class="showroom-modal-actions">
+          <button type="button" class="btn btn-plum" data-switch-modal="consultationModal">Book Private Visit</button>
+          <button type="button" class="btn btn-outline" data-close-modal>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Separated JavaScript Files -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
