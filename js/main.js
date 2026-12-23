@@ -3,6 +3,7 @@
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initHeroNavbarMotion();
   initHeaderAndMobileNav();
   renderCategories();
   initCategoryCarousel();
@@ -13,6 +14,73 @@ document.addEventListener('DOMContentLoaded', () => {
   initConsultationForm();
   initActiveNavTracking();
 });
+
+/* -------------------------
+   0. Hero & Navbar Motion (Progressive Enhancement)
+-------------------------- */
+function initHeroNavbarMotion() {
+  const navPill = document.querySelector('.nav-pill');
+  const heroSection = document.getElementById('home');
+  const heroContent = document.querySelector('.hero-content');
+  const heroImg = document.querySelector('.hero-img');
+
+  if (!navPill || !heroSection || !heroContent || !heroImg) return;
+
+  // Respect prefers-reduced-motion — leave everything immediately visible
+  const prefersReduced = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  // Enable guarded initial state ONLY after JS runs successfully
+  document.documentElement.classList.add('hero-motion-ready');
+
+  // Always reveal the sticky navbar immediately on load (even if scrolled down)
+  requestAnimationFrame(() => {
+    navPill.classList.add('is-in');
+    window.setTimeout(() => navPill.classList.add('is-settled'), 900);
+  });
+
+  const triggerHeroEntrance = () => {
+    heroImg.classList.add('is-in');
+    heroContent.classList.add('is-in');
+
+    // After the longest animation finishes (~1.35s), clear animation locks
+    // so hover/focus micro-interactions remain instant and crisp.
+    window.setTimeout(() => {
+      heroImg.classList.add('is-settled');
+      heroContent.classList.add('is-settled');
+    }, 1450);
+  };
+
+  // Trigger via IntersectionObserver when supported (handles mid-page reloads)
+  if ('IntersectionObserver' in window) {
+    let played = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !played) {
+            played = true;
+            requestAnimationFrame(() => requestAnimationFrame(triggerHeroEntrance));
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(heroSection);
+
+    // Safety fallback in case page loaded scrolled below hero
+    window.setTimeout(() => {
+      if (!played) {
+        played = true;
+        observer.disconnect();
+        triggerHeroEntrance();
+      }
+    }, 600);
+  } else {
+    requestAnimationFrame(() => requestAnimationFrame(triggerHeroEntrance));
+  }
+}
 
 /* -------------------------
    1. Header & Mobile Hamburger Nav

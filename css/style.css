@@ -161,7 +161,43 @@ body.modal-open {
 }
 
 .btn-hero {
+  position: relative;
+  overflow: hidden;
   padding: 15px 30px;
+  transition:
+    background-color 0.35s var(--ease-smooth),
+    color 0.35s var(--ease-smooth),
+    transform 0.35s var(--ease-smooth),
+    box-shadow 0.35s var(--ease-smooth);
+}
+
+.btn-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.btn-hero:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(85, 47, 60, 0.24);
+}
+
+.btn-hero:hover::before {
+  transform: translateX(120%);
+}
+
+.btn-hero:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(85, 47, 60, 0.18);
 }
 
 .btn-full {
@@ -453,6 +489,17 @@ body.modal-open {
   letter-spacing: -0.02em;
   color: var(--color-text);
   margin-bottom: 22px;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero-line-inner {
+  display: block;
 }
 
 .hero-description {
@@ -1466,4 +1513,134 @@ body.modal-open {
 .toast.is-visible {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================================
+   Motion System — Hero & Navbar (Progressive Enhancement)
+   Elements stay fully visible when JS is unavailable.
+   ========================================================= */
+
+@keyframes navRevealDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroLineReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroImageMaskReveal {
+  from {
+    clip-path: inset(0 0 0 8%);
+    transform: scale(1.06);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+/* Initial guarded state only when JS adds .hero-motion-ready */
+html.hero-motion-ready .nav-pill,
+html.hero-motion-ready .hero-content .eyebrow,
+html.hero-motion-ready .hero-line-inner,
+html.hero-motion-ready .hero-description,
+html.hero-motion-ready .btn-hero {
+  opacity: 0;
+}
+
+/* Navbar fade-in + subtle downward settle (keeps position/size untouched) */
+html.hero-motion-ready .nav-pill.is-in {
+  animation: navRevealDown 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
+}
+
+/* Hero image mask reveal + gentle scale settle */
+html.hero-motion-ready .hero-img.is-in {
+  will-change: clip-path, transform;
+  animation: heroImageMaskReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+/* Hero eyebrow */
+html.hero-motion-ready .hero-content.is-in .eyebrow {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+}
+
+/* Hero headline staggered multi-line reveal */
+html.hero-motion-ready .hero-content.is-in .hero-line:nth-child(1) .hero-line-inner {
+  animation: heroLineReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+}
+
+html.hero-motion-ready .hero-content.is-in .hero-line:nth-child(2) .hero-line-inner {
+  animation: heroLineReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+}
+
+/* Hero description */
+html.hero-motion-ready .hero-content.is-in .hero-description {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+}
+
+/* Hero CTA */
+html.hero-motion-ready .hero-content.is-in .btn-hero {
+  animation: heroFadeUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.66s forwards;
+}
+
+/* Once entrance completes, drop opacity-0 lock so hover/focus transforms feel instant */
+html.hero-motion-ready .nav-pill.is-settled,
+html.hero-motion-ready .hero-content.is-settled .eyebrow,
+html.hero-motion-ready .hero-content.is-settled .hero-line-inner,
+html.hero-motion-ready .hero-content.is-settled .hero-description,
+html.hero-motion-ready .hero-content.is-settled .btn-hero {
+  opacity: 1;
+  animation: none;
+}
+
+html.hero-motion-ready .hero-img.is-settled {
+  will-change: auto;
+  animation: none;
+  clip-path: none;
+  transform: none;
+}
+
+/* Accessibility: honor user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html.hero-motion-ready .nav-pill,
+  html.hero-motion-ready .hero-img,
+  html.hero-motion-ready .hero-content .eyebrow,
+  html.hero-motion-ready .hero-line-inner,
+  html.hero-motion-ready .hero-description,
+  html.hero-motion-ready .btn-hero {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  .btn-hero,
+  .btn-hero::before {
+    transition: none !important;
+  }
 }
